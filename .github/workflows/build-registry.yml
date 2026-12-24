@@ -1,0 +1,38 @@
+name: Build Extension Registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'extensions/**'
+      - 'tools/build_registry.py'
+  pull_request:
+    paths:
+      - 'extensions/**'
+      - 'tools/build_registry.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate manifests and build registry.json
+        run: python3 tools/build_registry.py
+      - name: Commit updated registry.json and purge jsDelivr
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name 'CorspiiIME Bot'
+          git config user.email 'actions@users.noreply.github.com'
+          if ! git diff --quiet registry.json; then
+            git add registry.json
+            git commit -m "chore: update extension registry.json"
+            git push origin HEAD:main
+          fi
+          curl -sSf "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/registry.json" || true

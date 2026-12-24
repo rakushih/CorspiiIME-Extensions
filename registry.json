@@ -1,0 +1,54 @@
+{
+    "format":  1,
+    "updated_at":  "2026-12-24T12:30:16Z",
+    "extensions":  [
+                       {
+                           "id":  "dict-acg-gaming",
+                           "name":  "游戏与二次元热词库",
+                           "version":  "1.0.0",
+                           "category":  "dict",
+                           "author":  "CorspiiIME",
+                           "description":  "补充常见游戏术语、Steam/主机平台常用词与二次元社区高频词，安装后自动合并生效。",
+                           "min_ime_version":  "0.9.76",
+                           "path":  "extensions/dict-acg-gaming/dict.txt",
+                           "size":  893,
+                           "sha256":  "e8647097ad03be0efb46b58b626be8ff63a274758e488d911f5fc0dc71ed7eec"
+                       },
+                       {
+                           "id":  "phrases-dev-snippets",
+                           "name":  "开发者快捷短语",
+                           "version":  "1.0.0",
+                           "category":  "phrases",
+                           "author":  "CorspiiIME",
+                           "description":  "内置常用代码箭头、技术缩写、终端命令与 Markdown 模板，输入简码快速上屏。",
+                           "min_ime_version":  "0.9.76",
+                           "path":  "extensions/phrases-dev-snippets/phrases.txt",
+                           "size":  109,
+                           "sha256":  "0a35795965ace6e5e2358c544aa201e1ecc92f85b00df7be3abdaca541592d2d"
+                       },
+                       {
+                           "id":  "phrases-kaomoji-pack",
+                           "name":  "精选颜文字包",
+                           "version":  "1.0.0",
+                           "category":  "phrases",
+                           "author":  "CorspiiIME",
+                           "description":  "常用聊天颜文字合集，输入 kx / wq / jk / ok 等简码即可直接上屏。",
+                           "min_ime_version":  "0.9.76",
+                           "path":  "extensions/phrases-kaomoji-pack/phrases.txt",
+                           "size":  170,
+                           "sha256":  "1ef9a6587ddf9e35c2789daa47b0ef10322eac575ccf69c56bc009af9b998c02"
+                       },
+                       {
+                           "id":  "theme-nord-glass",
+                           "name":  "北欧极光主题",
+                           "version":  "1.0.0",
+                           "category":  "theme",
+                           "author":  "CorspiiIME",
+                           "description":  "低饱和度北欧冷色调配色，深浅双色自适应，适合长时间阅读与编程。",
+                           "min_ime_version":  "0.9.76",
+                           "path":  "extensions/theme-nord-glass/theme.ini",
+                           "size":  200,
+                           "sha256":  "382818fdbb13231df15ff828db7cce2596ec12af82efa84646868f019cfa2190"
+                       }
+                   ]
+}

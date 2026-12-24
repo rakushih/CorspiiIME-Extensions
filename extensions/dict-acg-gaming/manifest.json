@@ -1,0 +1,10 @@
+{
+  "id": "dict-acg-gaming",
+  "name": "游戏与二次元热词库",
+  "version": "1.0.0",
+  "category": "dict",
+  "author": "CorspiiIME",
+  "description": "补充常见游戏术语、Steam/主机平台常用词与二次元社区高频词，安装后自动合并生效。",
+  "min_ime_version": "0.9.76",
+  "file": "dict.txt"
+}

@@ -1,0 +1,10 @@
+jt	->
+sjt	=>
+bd	!=
+dyd	===
+kgt	```
+lgtm	LGTM
+wip	WIP: 
+todo	TODO: 
+fixme	FIXME: 
+localhost	http://localhost:

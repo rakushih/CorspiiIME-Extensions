@@ -1,0 +1,10 @@
+{
+  "id": "phrases-dev-snippets",
+  "name": "开发者快捷短语",
+  "version": "1.0.0",
+  "category": "phrases",
+  "author": "CorspiiIME",
+  "description": "内置常用代码箭头、技术缩写、终端命令与 Markdown 模板，输入简码快速上屏。",
+  "min_ime_version": "0.9.76",
+  "file": "phrases.txt"
+}
