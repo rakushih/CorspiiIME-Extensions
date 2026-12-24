@@ -1,0 +1,8 @@
+# Protect governance, CI workflows, validators, schemas, and generated registry
+*                       @rakushih
+/.github/               @rakushih
+/tools/                 @rakushih
+/schema/                @rakushih
+/docs/                  @rakushih
+/site/                  @rakushih
+/registry.json          @rakushih

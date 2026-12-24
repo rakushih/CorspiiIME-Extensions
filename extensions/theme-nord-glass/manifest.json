@@ -6,5 +6,6 @@
   "author": "CorspiiIME",
   "description": "低饱和度北欧冷色调配色，深浅双色自适应，适合长时间阅读与编程。",
   "min_ime_version": "0.9.76",
-  "file": "theme.ini"
+  "entry": "theme.ini",
+  "license": "MIT"
 }

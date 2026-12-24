@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rakushih.github.io/CorspiiIME-Extensions/schema/translate.schema.json",
+  "title": "CorspiiIME Translate Extension Config",
+  "type": "object",
+  "required": ["schema", "hotkey", "source_lang", "target_lang", "provider"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "integer", "const": 1 },
+    "enabled_by_default": { "type": "boolean" },
+    "hotkey": { "type": "string", "minLength": 3, "maxLength": 32 },
+    "source_lang": { "type": "string", "enum": ["auto", "zh-CN", "zh-TW", "en", "ja", "ko", "fr", "de", "es", "ru"] },
+    "target_lang": { "type": "string", "enum": ["en", "ja", "ko", "zh-CN", "zh-TW", "fr", "de", "es", "ru"] },
+    "provider": { "type": "string", "enum": ["auto", "public", "ai"] },
+    "debounce_ms": { "type": "integer", "minimum": 120, "maximum": 2000 },
+    "max_chars": { "type": "integer", "minimum": 20, "maximum": 500 }
+  }
+}

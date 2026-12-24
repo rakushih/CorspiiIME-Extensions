@@ -1,47 +1,59 @@
 #!/usr/bin/env python3
-"""Scan extensions/*/manifest.json, compute SHA-256 & sizes, and emit registry.json."""
-import datetime
+"""Validate all extensions and rebuild registry.json with exact SHA-256 checksums."""
+from __future__ import annotations
+
+import datetime as dt
 import hashlib
 import json
-import pathlib
+import subprocess
 import sys
+from pathlib import Path
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 EXT_DIR = ROOT / "extensions"
-VALID_CATEGORIES = {"theme", "dict", "phrases", "aux"}
+REGISTRY = ROOT / "registry.json"
+REPO = "rakushih/CorspiiIME-Extensions"
 
-items = []
-for mf in sorted(EXT_DIR.glob("*/manifest.json")):
-    data = json.loads(mf.read_text(encoding="utf-8"))
-    ext_id = data["id"]
-    if ext_id != mf.parent.name:
-        sys.exit(f"id mismatch: {ext_id} != {mf.parent.name}")
-    cat = data["category"]
-    if cat not in VALID_CATEGORIES:
-        sys.exit(f"invalid category {cat} in {mf}")
-    pkg = mf.parent / data["file"]
-    if not pkg.is_file():
-        sys.exit(f"missing package file {pkg}")
-    raw = pkg.read_bytes()
-    sha = hashlib.sha256(raw).hexdigest()
-    items.append({
-        "id": ext_id,
-        "name": data["name"],
-        "version": data["version"],
-        "category": cat,
-        "author": data.get("author", "CorspiiIME"),
-        "description": data.get("description", ""),
-        "min_ime_version": data.get("min_ime_version", "0.9.76"),
-        "path": f"extensions/{ext_id}/{data['file']}",
-        "size": len(raw),
-        "sha256": sha,
-    })
 
-registry = {
-    "format": 1,
-    "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-    "extensions": items,
-}
-out = ROOT / "registry.json"
-out.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"Wrote {out} with {len(items)} extensions")
+def main() -> int:
+    # Always run the 10-point security & compliance gate before publishing registry.json
+    gate = subprocess.run([sys.executable, str(ROOT / "tools" / "validate_extensions.py")], cwd=ROOT)
+    if gate.returncode != 0:
+        return gate.returncode
+
+    items = []
+    for folder in sorted(EXT_DIR.iterdir()):
+        if not folder.is_dir():
+            continue
+        manifest_path = folder / "manifest.json"
+        m = json.loads(manifest_path.read_text(encoding="utf-8"))
+        entry = folder / m["entry"]
+        data = entry.read_bytes()
+        rel = entry.relative_to(ROOT).as_posix()
+        items.append({
+            "id": m["id"],
+            "name": m["name"],
+            "version": m["version"],
+            "category": m["category"],
+            "author": m["author"],
+            "license": m.get("license", "MIT"),
+            "description": m["description"],
+            "min_ime_version": m["min_ime_version"],
+            "path": rel,
+            "size": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        })
+
+    registry = {
+        "schema": 1,
+        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "repo": REPO,
+        "extensions": items,
+    }
+    REGISTRY.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Generated {REGISTRY} with {len(items)} extension(s).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

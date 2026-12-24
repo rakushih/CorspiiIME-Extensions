@@ -6,5 +6,6 @@
   "author": "CorspiiIME",
   "description": "常用聊天颜文字合集，输入 kx / wq / jk / ok 等简码即可直接上屏。",
   "min_ime_version": "0.9.76",
-  "file": "phrases.txt"
+  "entry": "phrases.txt",
+  "license": "MIT"
 }

@@ -1,6 +1,7 @@
 {
-  "format": 1,
-  "updated_at": "2026-12-24T12:30:51Z",
+  "schema": 1,
+  "generated_at": "2026-12-24T15:56:58Z",
+  "repo": "rakushih/CorspiiIME-Extensions",
   "extensions": [
     {
       "id": "dict-acg-gaming",
@@ -8,11 +9,12 @@
       "version": "1.0.0",
       "category": "dict",
       "author": "CorspiiIME",
+      "license": "MIT",
       "description": "补充常见游戏术语、Steam/主机平台常用词与二次元社区高频词，安装后自动合并生效。",
       "min_ime_version": "0.9.76",
       "path": "extensions/dict-acg-gaming/dict.txt",
-      "size": 893,
-      "sha256": "e8647097ad03be0efb46b58b626be8ff63a274758e488d911f5fc0dc71ed7eec"
+      "size": 929,
+      "sha256": "a5108a919c38cf973717a82055296214e004a394782fc4cf553f68a013b66283"
     },
     {
       "id": "phrases-dev-snippets",
@@ -20,11 +22,12 @@
       "version": "1.0.0",
       "category": "phrases",
       "author": "CorspiiIME",
+      "license": "MIT",
       "description": "内置常用代码箭头、技术缩写、终端命令与 Markdown 模板，输入简码快速上屏。",
       "min_ime_version": "0.9.76",
       "path": "extensions/phrases-dev-snippets/phrases.txt",
-      "size": 109,
-      "sha256": "0a35795965ace6e5e2358c544aa201e1ecc92f85b00df7be3abdaca541592d2d"
+      "size": 119,
+      "sha256": "0cc2bbe8865e670899e956dbac64c7beee8fc32fae3a3860c2fd4ea1dc4bf633"
     },
     {
       "id": "phrases-kaomoji-pack",
@@ -32,11 +35,12 @@
       "version": "1.0.0",
       "category": "phrases",
       "author": "CorspiiIME",
+      "license": "MIT",
       "description": "常用聊天颜文字合集，输入 kx / wq / jk / ok 等简码即可直接上屏。",
       "min_ime_version": "0.9.76",
       "path": "extensions/phrases-kaomoji-pack/phrases.txt",
-      "size": 170,
-      "sha256": "1ef9a6587ddf9e35c2789daa47b0ef10322eac575ccf69c56bc009af9b998c02"
+      "size": 179,
+      "sha256": "eea48c04214a03ee06852f052292aae9eb57610886d362c9324c50650cb535af"
     },
     {
       "id": "theme-nord-glass",
@@ -44,11 +48,25 @@
       "version": "1.0.0",
       "category": "theme",
       "author": "CorspiiIME",
+      "license": "MIT",
       "description": "低饱和度北欧冷色调配色，深浅双色自适应，适合长时间阅读与编程。",
       "min_ime_version": "0.9.76",
       "path": "extensions/theme-nord-glass/theme.ini",
-      "size": 200,
-      "sha256": "382818fdbb13231df15ff828db7cce2596ec12af82efa84646868f019cfa2190"
+      "size": 208,
+      "sha256": "debc41c26b5d4c1de963423afbf92187de3cb170ac3e67ef9ca86c4dd8155b4f"
+    },
+    {
+      "id": "translate-live",
+      "name": "边写边译（官方）",
+      "version": "1.0.0",
+      "category": "translate",
+      "author": "CorspiiIME",
+      "license": "MIT",
+      "description": "官方实时翻译扩展：在任意输入框按 Ctrl+Alt+T 开关边写边译，输入中文时候选栏实时呈现英语/日语/韩语/繁中/法语/德语译文，一键上屏。优先复用已配置的 AI 模型，未配置时自动使用内置翻译；隐私与密码框自动禁用。",
+      "min_ime_version": "0.9.76",
+      "path": "extensions/translate-live/translate.json",
+      "size": 187,
+      "sha256": "11a1934a80f300f8df16ba9d459e4138c03842eeb32044ececf34dc111ae12a2"
     }
   ]
 }

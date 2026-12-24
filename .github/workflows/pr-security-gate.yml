@@ -1,0 +1,26 @@
+name: PR Security & Compliance Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v4
+        with:
+          fetch-depth: 0
+
+      - name: Run 10-Point Security, Compliance & Scope Gate
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 tools/validate_extensions.py --pr-base "origin/${{ github.base_ref }}"
+          else
+            python3 tools/validate_extensions.py
+          fi

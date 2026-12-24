@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "enabled_by_default": false,
+  "hotkey": "Ctrl+Alt+T",
+  "source_lang": "auto",
+  "target_lang": "en",
+  "provider": "auto",
+  "debounce_ms": 280,
+  "max_chars": 200
+}

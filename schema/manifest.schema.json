@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rakushih.github.io/CorspiiIME-Extensions/schema/manifest.schema.json",
+  "title": "CorspiiIME Extension Manifest",
+  "type": "object",
+  "required": ["id", "name", "version", "category", "author", "license", "description", "min_ime_version", "entry"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,47}$",
+      "description": "唯一扩展标识符，须与所在目录名完全一致（小写字母、数字、连字符，3-48 字符）"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 48,
+      "description": "扩展显示名称"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "语义化版本号（MAJOR.MINOR.PATCH），每次更新必须严格递增"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["theme", "dict", "phrases", "aux", "translate"],
+      "description": "扩展类型：theme(主题) / dict(词库) / phrases(短语) / aux(辅助码) / translate(翻译配置)"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "description": "作者名称或 GitHub 用户名"
+    },
+    "license": {
+      "type": "string",
+      "enum": ["MIT", "Apache-2.0", "BSD-3-Clause", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "GPL-3.0", "LGPL-3.0"],
+      "description": "开源或内容授权协议（SPDX 标识）"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 280,
+      "description": "扩展功能简介（显示在输入法扩展市场卡片中）"
+    },
+    "min_ime_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "要求的最低 CorspiiIME 版本号"
+    },
+    "entry": {
+      "type": "string",
+      "enum": ["theme.ini", "dict.txt", "phrases.txt", "aux.txt", "translate.json"],
+      "description": "扩展载荷入口文件名（必须与 category 匹配）"
+    },
+    "homepage": {
+      "type": "string",
+      "pattern": "^https://",
+      "maxLength": 200,
+      "description": "可选的项目主页或文档链接（仅限 HTTPS）"
+    }
+  }
+}
