@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-25T04:02:12Z",
+  "generated_at": "2026-12-25T10:04:18Z",
   "repo": "rakushih/CorspiiIME-Extensions",
   "extensions": [
     {
@@ -153,26 +153,6 @@
       "path": "extensions/script-pangu-spacing/main.lua",
       "size": 1592,
       "sha256": "be546472b99d5105c218e99e22445da2a857b39bb1f959b19e1f45a26737f856"
-    },
-    {
-      "id": "theme-nord-glass",
-      "name": "北欧极光主题",
-      "version": "1.0.0",
-      "category": "theme",
-      "author": "CorspiiIME",
-      "license": "MIT",
-      "description": "低饱和度北欧冷色调配色，深浅双色自适应，适合长时间阅读与编程。",
-      "min_ime_version": "0.9.76",
-      "official": true,
-      "popularity": 840,
-      "updated_at": "2026-12-24",
-      "permissions": [
-        "sandbox"
-      ],
-      "triggers": [],
-      "path": "extensions/theme-nord-glass/theme.ini",
-      "size": 200,
-      "sha256": "382818fdbb13231df15ff828db7cce2596ec12af82efa84646868f019cfa2190"
     },
     {
       "id": "translate-live",
