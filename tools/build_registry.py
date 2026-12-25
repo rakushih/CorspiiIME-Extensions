@@ -39,13 +39,18 @@ def main() -> int:
             "license": m.get("license", "MIT"),
             "description": m["description"],
             "min_ime_version": m["min_ime_version"],
+            "official": bool(m.get("official", m["author"] == "CorspiiIME")),
+            "popularity": int(m.get("popularity", 50)),
+            "updated_at": str(m.get("updated_at", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"))),
+            "permissions": list(m.get("permissions", ["sandbox"] if m["category"] == "script" else [])),
+            "triggers": list(m.get("triggers", [])),
             "path": rel,
             "size": len(data),
             "sha256": hashlib.sha256(data).hexdigest(),
         })
 
     registry = {
-        "schema": 1,
+        "schema": 2,
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "repo": REPO,
         "extensions": items,

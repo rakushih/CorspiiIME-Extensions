@@ -1,0 +1,11 @@
+{
+  "type": "provider",
+  "trigger": "/en",
+  "title": "英文词典速查",
+  "allowed_hosts": ["api.dictionaryapi.dev"],
+  "url_template": "https://api.dictionaryapi.dev/api/v2/entries/en/{{query}}",
+  "method": "GET",
+  "extract": "dictionaryapi",
+  "min_query_len": 2,
+  "debounce_ms": 280
+}

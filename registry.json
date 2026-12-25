@@ -1,6 +1,6 @@
 {
-  "schema": 1,
-  "generated_at": "2026-12-24T15:57:31Z",
+  "schema": 2,
+  "generated_at": "2026-12-25T04:01:41Z",
   "repo": "rakushih/CorspiiIME-Extensions",
   "extensions": [
     {
@@ -12,9 +12,38 @@
       "license": "MIT",
       "description": "补充常见游戏术语、Steam/主机平台常用词与二次元社区高频词，安装后自动合并生效。",
       "min_ime_version": "0.9.76",
+      "official": true,
+      "popularity": 810,
+      "updated_at": "2026-12-24",
+      "permissions": [
+        "sandbox"
+      ],
+      "triggers": [],
       "path": "extensions/dict-acg-gaming/dict.txt",
-      "size": 893,
-      "sha256": "e8647097ad03be0efb46b58b626be8ff63a274758e488d911f5fc0dc71ed7eec"
+      "size": 929,
+      "sha256": "a5108a919c38cf973717a82055296214e004a394782fc4cf553f68a013b66283"
+    },
+    {
+      "id": "panel-kaomoji-symbols",
+      "name": "颜文字与特殊符号面板",
+      "version": "1.0.0",
+      "category": "panel",
+      "author": "CorspiiIME",
+      "license": "MIT",
+      "description": "输入 /km 即可按关键词实时筛选 36+ 精选颜文字与数学、箭头、勾选符号（如 /km 开心、/km happy、/km 箭头、/km math）。",
+      "min_ime_version": "0.9.77",
+      "official": true,
+      "popularity": 910,
+      "updated_at": "2026-12-25",
+      "permissions": [
+        "sandbox"
+      ],
+      "triggers": [
+        "/km"
+      ],
+      "path": "extensions/panel-kaomoji-symbols/panel.json",
+      "size": 3618,
+      "sha256": "9da1b53a548d61e57c3b2e8ccc2235496549aad4d8579e3446044ec1c4f646b3"
     },
     {
       "id": "phrases-dev-snippets",
@@ -25,9 +54,16 @@
       "license": "MIT",
       "description": "内置常用代码箭头、技术缩写、终端命令与 Markdown 模板，输入简码快速上屏。",
       "min_ime_version": "0.9.76",
+      "official": true,
+      "popularity": 760,
+      "updated_at": "2026-12-24",
+      "permissions": [
+        "sandbox"
+      ],
+      "triggers": [],
       "path": "extensions/phrases-dev-snippets/phrases.txt",
-      "size": 109,
-      "sha256": "0a35795965ace6e5e2358c544aa201e1ecc92f85b00df7be3abdaca541592d2d"
+      "size": 119,
+      "sha256": "0cc2bbe8865e670899e956dbac64c7beee8fc32fae3a3860c2fd4ea1dc4bf633"
     },
     {
       "id": "phrases-kaomoji-pack",
@@ -38,9 +74,85 @@
       "license": "MIT",
       "description": "常用聊天颜文字合集，输入 kx / wq / jk / ok 等简码即可直接上屏。",
       "min_ime_version": "0.9.76",
+      "official": true,
+      "popularity": 720,
+      "updated_at": "2026-12-24",
+      "permissions": [
+        "sandbox"
+      ],
+      "triggers": [],
       "path": "extensions/phrases-kaomoji-pack/phrases.txt",
-      "size": 170,
-      "sha256": "1ef9a6587ddf9e35c2789daa47b0ef10322eac575ccf69c56bc009af9b998c02"
+      "size": 179,
+      "sha256": "eea48c04214a03ee06852f052292aae9eb57610886d362c9324c50650cb535af"
+    },
+    {
+      "id": "provider-en-dict",
+      "name": "英文词典速查",
+      "version": "1.0.0",
+      "category": "provider",
+      "author": "CorspiiIME",
+      "license": "MIT",
+      "description": "基于受控联网 Provider 接口：输入 /en 单词（如 /en serendipity）异步查询英文音标与简明释义。仅允许访问声明的 api.dictionaryapi.dev 白名单域名，密码框自动禁用。",
+      "min_ime_version": "0.9.77",
+      "official": true,
+      "popularity": 880,
+      "updated_at": "2026-12-25",
+      "permissions": [
+        "net:api.dictionaryapi.dev"
+      ],
+      "triggers": [
+        "/en"
+      ],
+      "path": "extensions/provider-en-dict/provider.json",
+      "size": 296,
+      "sha256": "611a0dd257aa45df42703c6eb3eea800a71c562da323ba85b2ea2090d7a65f94"
+    },
+    {
+      "id": "script-dev-toolbox",
+      "name": "效率命令箱（计算器 / UUID / 日期 / 命名转换）",
+      "version": "1.0.0",
+      "category": "script",
+      "author": "CorspiiIME",
+      "license": "MIT",
+      "description": "中文状态下输入 / 即可使用：/calc 安全科学计算器（支持括号与四则乘方）、/uuid 随机 UUID v4、/date 多格式日期时间戳与星期、/case 驼峰/下划线/大驼峰互转、/hex 进制转换、/b64 Base64 编解码。",
+      "min_ime_version": "0.9.77",
+      "official": true,
+      "popularity": 960,
+      "updated_at": "2026-12-25",
+      "permissions": [
+        "sandbox"
+      ],
+      "triggers": [
+        "/calc",
+        "/uuid",
+        "/date",
+        "/case",
+        "/hex",
+        "/b64"
+      ],
+      "path": "extensions/script-dev-toolbox/main.lua",
+      "size": 6659,
+      "sha256": "60126452eff35f1a28c607560fd4cae18c479f3cf4347102270ba458249381ac"
+    },
+    {
+      "id": "script-pangu-spacing",
+      "name": "盘古之白 · 中英自动加空格",
+      "version": "1.0.0",
+      "category": "script",
+      "author": "CorspiiIME",
+      "license": "MIT",
+      "description": "基于 Lua 沙箱 on_commit 钩子，在上屏时自动在汉字与英文字母/数字之间插入优雅空格（例如「使用CorspiiIME输入法2026版」→「使用 CorspiiIME 输入法 2026 版」），支持连续分段上屏跨词衔接。",
+      "min_ime_version": "0.9.77",
+      "official": true,
+      "popularity": 980,
+      "updated_at": "2026-12-25",
+      "permissions": [
+        "sandbox"
+      ],
+      "triggers": [],
+      "path": "extensions/script-pangu-spacing/main.lua",
+      "size": 1592,
+      "sha256": "be546472b99d5105c218e99e22445da2a857b39bb1f959b19e1f45a26737f856"
     },
     {
       "id": "theme-nord-glass",
@@ -51,9 +163,16 @@
       "license": "MIT",
       "description": "低饱和度北欧冷色调配色，深浅双色自适应，适合长时间阅读与编程。",
       "min_ime_version": "0.9.76",
+      "official": true,
+      "popularity": 840,
+      "updated_at": "2026-12-24",
+      "permissions": [
+        "sandbox"
+      ],
+      "triggers": [],
       "path": "extensions/theme-nord-glass/theme.ini",
-      "size": 200,
-      "sha256": "382818fdbb13231df15ff828db7cce2596ec12af82efa84646868f019cfa2190"
+      "size": 208,
+      "sha256": "debc41c26b5d4c1de963423afbf92187de3cb170ac3e67ef9ca86c4dd8155b4f"
     },
     {
       "id": "translate-live",
@@ -64,6 +183,13 @@
       "license": "MIT",
       "description": "官方实时翻译扩展：在任意输入框按 Ctrl+Alt+T 开关边写边译，输入中文时候选栏实时呈现英语/日语/韩语/繁中/法语/德语译文，一键上屏。优先复用已配置的 AI 模型，未配置时自动使用内置翻译；隐私与密码框自动禁用。",
       "min_ime_version": "0.9.76",
+      "official": true,
+      "popularity": 995,
+      "updated_at": "2026-12-24",
+      "permissions": [
+        "net:translate.googleapis.com"
+      ],
+      "triggers": [],
       "path": "extensions/translate-live/translate.json",
       "size": 187,
       "sha256": "11a1934a80f300f8df16ba9d459e4138c03842eeb32044ececf34dc111ae12a2"

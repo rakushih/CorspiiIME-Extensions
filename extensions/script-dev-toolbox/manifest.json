@@ -1,0 +1,16 @@
+{
+  "id": "script-dev-toolbox",
+  "name": "效率命令箱（计算器 / UUID / 日期 / 命名转换）",
+  "version": "1.0.0",
+  "category": "script",
+  "author": "CorspiiIME",
+  "license": "MIT",
+  "official": true,
+  "popularity": 960,
+  "updated_at": "2026-12-25",
+  "permissions": ["sandbox"],
+  "triggers": ["/calc", "/uuid", "/date", "/case", "/hex", "/b64"],
+  "description": "中文状态下输入 / 即可使用：/calc 安全科学计算器（支持括号与四则乘方）、/uuid 随机 UUID v4、/date 多格式日期时间戳与星期、/case 驼峰/下划线/大驼峰互转、/hex 进制转换、/b64 Base64 编解码。",
+  "min_ime_version": "0.9.77",
+  "entry": "main.lua"
+}

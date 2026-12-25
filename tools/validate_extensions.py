@@ -27,6 +27,10 @@ ROOT = Path(__file__).resolve().parent.parent
 EXT_DIR = ROOT / "extensions"
 
 CATEGORY_ENTRY = {
+    "script": "main.lua",
+    "panel": "panel.json",
+    "provider": "provider.json",
+    "sound": "sound.wav",
     "theme": "theme.ini",
     "dict": "dict.txt",
     "phrases": "phrases.txt",
@@ -35,6 +39,10 @@ CATEGORY_ENTRY = {
 }
 
 MAX_SIZE = {
+    "script": 64 * 1024,
+    "panel": 256 * 1024,
+    "provider": 16 * 1024,
+    "sound": 256 * 1024,
     "theme": 16 * 1024,
     "translate": 16 * 1024,
     "phrases": 512 * 1024,
@@ -43,6 +51,10 @@ MAX_SIZE = {
 }
 
 MAX_LINES = {
+    "script": 2000,
+    "panel": 4000,
+    "provider": 200,
+    "sound": 0,
     "theme": 200,
     "translate": 100,
     "phrases": 5000,
@@ -180,6 +192,69 @@ def validate_translate(path: Path, text: str, errors: list[str]) -> None:
         errors.append(f"{path}: max_chars must be integer in [20, 500]")
 
 
+LUA_FORBIDDEN = re.compile(r"\b(?:io|os|package|debug|ffi)\s*[\.\[]|\b(?:dofile|loadfile|loadstring|collectgarbage)\s*\(")
+ALLOWED_PROVIDER_EXTRACTS = {"dictionaryapi", "json_array", "json_field", "lines"}
+
+
+def validate_script(path: Path, text: str, errors: list[str]) -> None:
+    if LUA_FORBIDDEN.search(text):
+        errors.append(f"{path}: Lua script references forbidden sandbox-blocked API (io/os/package/debug/dofile/loadfile)")
+    if not any(f"function {h}" in text for h in ("on_command", "on_candidates", "on_commit")):
+        errors.append(f"{path}: Lua script must define at least one hook: on_command, on_candidates, or on_commit")
+
+
+def validate_panel(path: Path, text: str, errors: list[str]) -> None:
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        errors.append(f"{path}: invalid JSON ({exc})")
+        return
+    if not isinstance(data, dict) or data.get("type") != "panel":
+        errors.append(f"{path}: panel.json must have type='panel'")
+        return
+    trig = str(data.get("trigger", ""))
+    if not trig.startswith("/") or len(trig) < 2 or " " in trig:
+        errors.append(f"{path}: panel trigger '{trig}' must start with '/' without spaces")
+    items = data.get("items")
+    if not isinstance(items, list) or not (1 <= len(items) <= 500):
+        errors.append(f"{path}: panel items must be a list of 1..500 entries")
+        return
+    for idx, it in enumerate(items):
+        if not isinstance(it, dict) or not isinstance(it.get("text"), str) or not it["text"].strip():
+            errors.append(f"{path}: items[{idx}] missing non-empty text")
+
+
+def validate_provider(path: Path, text: str, errors: list[str]) -> None:
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        errors.append(f"{path}: invalid JSON ({exc})")
+        return
+    if not isinstance(data, dict) or data.get("type") != "provider":
+        errors.append(f"{path}: provider.json must have type='provider'")
+        return
+    trig = str(data.get("trigger", ""))
+    if not trig.startswith("/") or len(trig) < 2 or " " in trig:
+        errors.append(f"{path}: provider trigger '{trig}' must start with '/' without spaces")
+    hosts = data.get("allowed_hosts")
+    if not isinstance(hosts, list) or not hosts or not all(isinstance(h, str) and h.strip() for h in hosts):
+        errors.append(f"{path}: provider must declare non-empty allowed_hosts")
+        return
+    tpl = str(data.get("url_template", ""))
+    if not tpl.startswith("https://") and not tpl.startswith("http://127.0.0.1") and not tpl.startswith("http://localhost"):
+        errors.append(f"{path}: provider url_template must use https:// (or loopback http)")
+    m_host = re.match(r"^https?://([^/:@\\]+)", tpl)
+    if not m_host or m_host.group(1).lower() not in {h.strip().lower() for h in hosts}:
+        errors.append(f"{path}: provider url_template host must match allowed_hosts")
+    if data.get("extract", "json_array") not in ALLOWED_PROVIDER_EXTRACTS:
+        errors.append(f"{path}: unsupported provider extract mode '{data.get('extract')}'")
+
+
+def validate_sound(path: Path, raw: bytes, errors: list[str]) -> None:
+    if len(raw) < 44 or raw[:4] != b"RIFF" or raw[8:12] != b"WAVE":
+        errors.append(f"{path}: sound.wav must be a valid RIFF WAVE file")
+
+
 def validate_tabular(path: Path, text: str, category: str, errors: list[str]) -> None:
     count = 0
     for lineno, line in enumerate(text.splitlines(), 1):
@@ -278,17 +353,26 @@ def validate_extension(ext_dir: Path, errors: list[str]) -> dict | None:
     p_raw = entry_path.read_bytes()
     if len(p_raw) > MAX_SIZE[cat]:
         errors.append(f"{entry_path}: size {len(p_raw)} exceeds limit {MAX_SIZE[cat]} bytes")
-    p_text = check_text_safety(entry_path, p_raw, errors)
-    if p_text is not None:
-        lines = p_text.splitlines()
-        if len(lines) > MAX_LINES[cat]:
-            errors.append(f"{entry_path}: {len(lines)} lines exceeds limit {MAX_LINES[cat]}")
-        if cat == "theme":
-            validate_theme(entry_path, p_text, errors)
-        elif cat == "translate":
-            validate_translate(entry_path, p_text, errors)
-        else:
-            validate_tabular(entry_path, p_text, cat, errors)
+    if cat == "sound":
+        validate_sound(entry_path, p_raw, errors)
+    else:
+        p_text = check_text_safety(entry_path, p_raw, errors)
+        if p_text is not None:
+            lines = p_text.splitlines()
+            if len(lines) > MAX_LINES[cat]:
+                errors.append(f"{entry_path}: {len(lines)} lines exceeds limit {MAX_LINES[cat]}")
+            if cat == "theme":
+                validate_theme(entry_path, p_text, errors)
+            elif cat == "translate":
+                validate_translate(entry_path, p_text, errors)
+            elif cat == "script":
+                validate_script(entry_path, p_text, errors)
+            elif cat == "panel":
+                validate_panel(entry_path, p_text, errors)
+            elif cat == "provider":
+                validate_provider(entry_path, p_text, errors)
+            else:
+                validate_tabular(entry_path, p_text, cat, errors)
 
     readme = ext_dir / "README.md"
     if readme.is_file():

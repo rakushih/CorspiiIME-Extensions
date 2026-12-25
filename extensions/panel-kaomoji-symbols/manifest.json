@@ -1,0 +1,16 @@
+{
+  "id": "panel-kaomoji-symbols",
+  "name": "颜文字与特殊符号面板",
+  "version": "1.0.0",
+  "category": "panel",
+  "author": "CorspiiIME",
+  "license": "MIT",
+  "official": true,
+  "popularity": 910,
+  "updated_at": "2026-12-25",
+  "permissions": ["sandbox"],
+  "triggers": ["/km"],
+  "description": "输入 /km 即可按关键词实时筛选 36+ 精选颜文字与数学、箭头、勾选符号（如 /km 开心、/km happy、/km 箭头、/km math）。",
+  "min_ime_version": "0.9.77",
+  "entry": "panel.json"
+}

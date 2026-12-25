@@ -7,5 +7,11 @@
   "license": "MIT",
   "description": "官方实时翻译扩展：在任意输入框按 Ctrl+Alt+T 开关边写边译，输入中文时候选栏实时呈现英语/日语/韩语/繁中/法语/德语译文，一键上屏。优先复用已配置的 AI 模型，未配置时自动使用内置翻译；隐私与密码框自动禁用。",
   "min_ime_version": "0.9.76",
-  "entry": "translate.json"
+  "entry": "translate.json",
+  "official": true,
+  "popularity": 995,
+  "updated_at": "2026-12-24",
+  "permissions": [
+    "net:translate.googleapis.com"
+  ]
 }

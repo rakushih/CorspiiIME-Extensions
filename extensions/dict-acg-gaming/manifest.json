@@ -7,5 +7,11 @@
   "description": "补充常见游戏术语、Steam/主机平台常用词与二次元社区高频词，安装后自动合并生效。",
   "min_ime_version": "0.9.76",
   "entry": "dict.txt",
-  "license": "MIT"
+  "license": "MIT",
+  "official": true,
+  "popularity": 810,
+  "updated_at": "2026-12-24",
+  "permissions": [
+    "sandbox"
+  ]
 }

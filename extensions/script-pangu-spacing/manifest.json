@@ -1,0 +1,16 @@
+{
+  "id": "script-pangu-spacing",
+  "name": "盘古之白 · 中英自动加空格",
+  "version": "1.0.0",
+  "category": "script",
+  "author": "CorspiiIME",
+  "license": "MIT",
+  "official": true,
+  "popularity": 980,
+  "updated_at": "2026-12-25",
+  "permissions": ["sandbox"],
+  "triggers": [],
+  "description": "基于 Lua 沙箱 on_commit 钩子，在上屏时自动在汉字与英文字母/数字之间插入优雅空格（例如「使用CorspiiIME输入法2026版」→「使用 CorspiiIME 输入法 2026 版」），支持连续分段上屏跨词衔接。",
+  "min_ime_version": "0.9.77",
+  "entry": "main.lua"
+}

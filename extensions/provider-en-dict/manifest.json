@@ -1,0 +1,16 @@
+{
+  "id": "provider-en-dict",
+  "name": "英文词典速查",
+  "version": "1.0.0",
+  "category": "provider",
+  "author": "CorspiiIME",
+  "license": "MIT",
+  "official": true,
+  "popularity": 880,
+  "updated_at": "2026-12-25",
+  "permissions": ["net:api.dictionaryapi.dev"],
+  "triggers": ["/en"],
+  "description": "基于受控联网 Provider 接口：输入 /en 单词（如 /en serendipity）异步查询英文音标与简明释义。仅允许访问声明的 api.dictionaryapi.dev 白名单域名，密码框自动禁用。",
+  "min_ime_version": "0.9.77",
+  "entry": "provider.json"
+}
