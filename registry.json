@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-25T04:01:41Z",
+  "generated_at": "2026-12-25T04:02:12Z",
   "repo": "rakushih/CorspiiIME-Extensions",
   "extensions": [
     {
@@ -20,8 +20,8 @@
       ],
       "triggers": [],
       "path": "extensions/dict-acg-gaming/dict.txt",
-      "size": 929,
-      "sha256": "a5108a919c38cf973717a82055296214e004a394782fc4cf553f68a013b66283"
+      "size": 893,
+      "sha256": "e8647097ad03be0efb46b58b626be8ff63a274758e488d911f5fc0dc71ed7eec"
     },
     {
       "id": "panel-kaomoji-symbols",
@@ -62,8 +62,8 @@
       ],
       "triggers": [],
       "path": "extensions/phrases-dev-snippets/phrases.txt",
-      "size": 119,
-      "sha256": "0cc2bbe8865e670899e956dbac64c7beee8fc32fae3a3860c2fd4ea1dc4bf633"
+      "size": 109,
+      "sha256": "0a35795965ace6e5e2358c544aa201e1ecc92f85b00df7be3abdaca541592d2d"
     },
     {
       "id": "phrases-kaomoji-pack",
@@ -82,8 +82,8 @@
       ],
       "triggers": [],
       "path": "extensions/phrases-kaomoji-pack/phrases.txt",
-      "size": 179,
-      "sha256": "eea48c04214a03ee06852f052292aae9eb57610886d362c9324c50650cb535af"
+      "size": 170,
+      "sha256": "1ef9a6587ddf9e35c2789daa47b0ef10322eac575ccf69c56bc009af9b998c02"
     },
     {
       "id": "provider-en-dict",
@@ -171,8 +171,8 @@
       ],
       "triggers": [],
       "path": "extensions/theme-nord-glass/theme.ini",
-      "size": 208,
-      "sha256": "debc41c26b5d4c1de963423afbf92187de3cb170ac3e67ef9ca86c4dd8155b4f"
+      "size": 200,
+      "sha256": "382818fdbb13231df15ff828db7cce2596ec12af82efa84646868f019cfa2190"
     },
     {
       "id": "translate-live",
